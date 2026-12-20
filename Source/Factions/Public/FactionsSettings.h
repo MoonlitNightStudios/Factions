@@ -1,13 +1,14 @@
-// Copyright Moonlit Night Studios Ltd. All Rights Reserved.
+// Copyright Epic Games, Inc. All rights reserved.
 
 #pragma once
 
 #include "CoreMinimal.h"
 #include "Engine/DeveloperSettings.h"
+#include "GenericTeamAgentInterface.h"
 #include "FactionsSettings.generated.h"
 
 
-UCLASS(Config=MidnightEngine, DefaultConfig)
+UCLASS(Config=Game, DefaultConfig)
 class FACTIONS_API UFactionsSettings : public UDeveloperSettings
 {
 	GENERATED_BODY()
@@ -26,7 +27,7 @@ public:
 	{
 		if (const UFactionsSettings* Settings = GetDefault<UFactionsSettings>())
 		{
-			if (FactionID == 255)
+			if (FactionID == FGenericTeamId::EmptyTeamId.GetId())
 			{
 				return Settings->NoTeamFactionDisplayName;
 			}
@@ -46,7 +47,7 @@ protected:
 	UPROPERTY(EditDefaultsOnly, config, Category = "Factions", meta = (ArrayClamp = 255))
 	TArray<FText> Factions;
 
-	//Name of the team with ID 255 (no team)
+	//Name of the empty team (FGenericTeamId::EmptyTeamId)
 	UPROPERTY(EditDefaultsOnly, config, Category = "Factions")
 	FText NoTeamFactionDisplayName;
 };

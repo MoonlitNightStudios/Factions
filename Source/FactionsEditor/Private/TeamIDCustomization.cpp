@@ -102,12 +102,12 @@ TSharedRef<SWidget> FTeamIDCustomization::GetTeamIDsList(FGenericTeamId* ID) con
 							{
 								Outer->Modify();
 							}
-							FGenericTeamId NewID = FGenericTeamId::NoTeam;
+							FGenericTeamId NewID = FGenericTeamId::EmptyTeamId;
 							FGenericTeamId::StaticStruct()->CopyScriptStruct(ID, &NewID);
 							return FReply::Handled();
 						}
 					))
-					.Text(UFactionsSettings::GetFactionDisplayName(FGenericTeamId::NoTeam))
+					.Text(UFactionsSettings::GetFactionDisplayName(FGenericTeamId::EmptyTeamId.GetId()))
 			]
 			;
 
